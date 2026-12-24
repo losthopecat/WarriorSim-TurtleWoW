@@ -33,6 +33,10 @@
   <script type="text/javascript" src="dist/js/profiles.min.js"></script>
   <script type="text/javascript" src="dist/js/stats.min.js"></script>
   <script type="text/javascript" src="dist/js/ui.min.js"></script>
+  <script type="text/javascript" src="dist/js/data/fights_octo.min.js"></script>
+  <script type="text/javascript" src="dist/js/chronicle.min.js"></script>
+  <script type="text/javascript" src="dist/js/chronicle-sim.min.js"></script>
+  <script type="text/javascript" src="dist/js/compare.min.js"></script>
 
   <script>var whTooltips = { colorLinks: true, iconizeLinks: false, renameLinks: false, "hide": { "ilvl": false } };</script>
   <script src="https://wow.zamimg.com/widgets/power.js"></script>
@@ -188,6 +192,7 @@ TO EXPLORE:
       <a href="#" class="btn js-stats disabled">FIGHT STATISTICS</a>
       <a href="#" class="btn js-settings">FIGHT SETTINGS</a>
       <a href="#" class="btn js-profiles">PROFILES</a>
+      <a href="#" class="btn js-compare">COMPARE LOG</a>
       <div class="author">made by Guybrush-Golemagg<br>TurtleWoW version created by Zaas<br>This TurtleWoW fork maintained by Thrunk<br>Based Contributors: Hobbit, Melba</div>
       <div class="manual"><a href="https://docs.google.com/document/u/1/d/e/2PACX-1vQZvFByFce63iY-T-zBky3YJsYviWFXK2kGvUKo3tdzF0dG84ERq9FAz54voITgMYaCnjjo4PbSncu_/pub" target="_blank">User Manual</a></div>
       <div class="manual"><a href="https://github.com/Thrunk112/WarriorSim-TurtleWoW/" target="_blank">Github</a></div>
@@ -445,6 +450,27 @@ TO EXPLORE:
     </div>
   </section>
 
+  <section class="compare">
+    <a href="#" class="btn-close"></a>
+    <div class="wrapper">
+      <h1>Compare a raid log with the sim</h1>
+      <form>
+        <input type="text" name="logurl" aria-label="Raid link" placeholder="https://octo.chronicleclassic.com/instances/..." autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn js-loadlog">LOAD LOG</button>
+      </form>
+      <div class="picker">
+        <p class="raid"></p>
+        <label>Warrior <select name="logplayer"></select></label>
+        <label>Boss <select name="logboss"></select></label>
+        <button type="button" class="btn js-comparelog">COMPARE</button>
+        <button type="button" class="btn js-compareall">ALL BOSSES</button>
+        <div class="unknown"></div>
+      </div>
+      <p class="status" role="status"></p>
+      <div class="result"></div>
+    </div>
+  </section>
+
   <section class="main">
     <nav>
       <ul>
@@ -524,6 +550,7 @@ TO EXPLORE:
       SIM.SETTINGS.init();
       SIM.STATS.init();
       SIM.PROFILES.init();
+      SIM.COMPARE.init();
     });
   </script>
 

@@ -42,7 +42,7 @@ class Weapon {
         this.totaldmg = 0;
         this.totalprocdmg = 0;
         this.data = [0,0,0,0,0];
-        if (this.type == WEAPONTYPE.AXE) this.crit += player.talents.axecrit;
+        if (this.type == WEAPONTYPE.AXE || this.type == WEAPONTYPE.POLEARM) this.crit += player.talents.axecrit;
         if (this.type == WEAPONTYPE.MACE) this.arp += player.talents.macearp * this.player.level;
         if (this.type == WEAPONTYPE.DAGGER) this.normSpeed = 1.7;
         if (this.twohand) this.normSpeed = 3.3;
@@ -50,6 +50,7 @@ class Weapon {
         if (item.proc) {
             this.proc1 = {};
             this.proc1.chance = item.proc.chance ? item.proc.chance * 100 : ~~(item.speed * (item.proc.ppm || 1) / 0.006);
+            if (player.procmod > 1) this.proc1.chance = Math.min(~~(this.proc1.chance * player.procmod), 10000);
             if (item.proc.dmg && !item.proc.magic) this.proc1.physdmg = item.proc.dmg;
             if (item.proc.dmg && item.proc.magic) this.proc1.magicdmg = item.proc.dmg;
             if (item.proc.binaryspell) this.proc1.binaryspell = true;

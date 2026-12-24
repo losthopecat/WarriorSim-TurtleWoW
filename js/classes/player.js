@@ -144,6 +144,7 @@ class Player {
         this.auras = {};
         this.spells = {};
         this.items = [];
+        this.attackprocs = [];
         this.addRace();
         this.addTalents();
         this.addGear();
@@ -269,6 +270,12 @@ class Player {
         if (this.talents.boundless) this.ragecap += this.talents.boundless;
     }
     addGear() {
+        // Flask of Petrified Gold: higher chance for procs of items, but not of enchants or set bonuses
+        this.procmod = 1;
+        for (let type of ["trinket1", "trinket2"])
+            for (let item of gear[type])
+                if (item.procmod && ((this.testItemType == type && this.testItem == item.id) || (this.testItemType != type && item.selected)))
+                    this.procmod = item.procmod;
         for (let type in gear) {
             for (let item of gear[type]) {
                 if ((this.testItemType == type && this.testItem == item.id) ||
@@ -310,28 +317,26 @@ class Player {
 
                     if (item.proc && item.proc.chance && (type == "trinket1" || type == "trinket2")) {
                         let proc = {};
-                        proc.chance = item.proc.chance * 100;
+                        proc.chance = Math.min(item.proc.chance * 100 * this.procmod, 10000);
                         proc.extra = item.proc.extra;
                         proc.magicdmg = item.proc.dmg;
                         proc.cooldown = item.proc.cooldown;
-                        if (item.spell) {
+                        if (item.proc.spell) {
                             this.auras[item.proc.spell.toLowerCase()] = eval('new ' + item.proc.spell + '(this)');
                             proc.spell = this.auras[item.proc.spell.toLowerCase()];
                         }
                         this["trinketproc" + (this.trinketproc1 ? 2 : 1)] = proc;
                     }
-                    else if (item.proc && item.proc.chance) {
+                    else if (item.proc && item.proc.chance && type != "mainhand" && type != "offhand" && type != "twohand") { // weapon procs are handled in Weapon
                         let proc = {}
-                        proc.chance = item.proc.chance * 100;
+                        proc.chance = Math.min(item.proc.chance * 100 * this.procmod, 10000);
                         if (item.proc.extra) proc.extra = item.proc.extra;
                         if (item.proc.dmg) proc.magicdmg = item.proc.dmg;
                         if (item.proc.spell) {
                             this.auras[item.proc.spell.toLowerCase()] = eval('new ' + item.proc.spell + '(this)');
                             proc.spell = this.auras[item.proc.spell.toLowerCase()];
                         }
-                        if (this.attackproc2) console.log("Warning! overlapping attack procs!");
-                        if (!this.attackproc1) this.attackproc1 = proc;
-                        else this.attackproc2 = proc;
+                        this.attackprocs.push(proc);
                     }
 
                     if (item.id == 21189)
@@ -556,9 +561,7 @@ class Player {
                             this.auras[bonus.stats.procspell.toLowerCase()] = eval('new ' + bonus.stats.procspell + '(this)');
                             proc.spell = this.auras[bonus.stats.procspell.toLowerCase()];
                         }
-                        if (this.attackproc2) console.log("Warning! overlapping attack procs!");
-                        if (!this.attackproc1) this.attackproc1 = proc;
-                        else this.attackproc2 = proc;
+                        this.attackprocs.push(proc);
                     }
                     if (bonus.stats.enhancedbs) {
                         this.enhancedbs = true;
@@ -747,8 +750,10 @@ class Player {
     }
     setSkills() {
         if (this.talents.twoskill) { // twow cc2
-            this.base.skill_05 += this.talents.twoskill;
-            this.base.skill_05 += this.talents.twoskill;
+            if (this.mh.twohand) {
+                this.base.skill_5 += this.talents.twoskill;
+                this.base.skill_6 += this.talents.twoskill;
+            }
             this.base.skill_20 += this.talents.twoskill;
             this.base.skill_21 += this.talents.twoskill;
             this.base.skill_23 += this.talents.twoskill;
@@ -781,6 +786,7 @@ class Player {
         for (let s in this.spells) {
             this.spells[s].timer = 0;
             this.spells[s].stacks = 0;
+            if (this.spells[s].landed) this.spells[s].landed = 0;
         }
         for (let s in this.auras) {
             this.auras[s].timer = 0;
@@ -933,7 +939,7 @@ class Player {
     updateAP() {
         this.stats.ap = this.base.ap;
         this.stats.apmod = this.base.apmod;
-        this.stats.baseapmod = this.base.apmod;
+        this.stats.baseapmod = this.base.baseapmod;
         for (let name in this.auras) {
             if (this.auras[name].timer && this.auras[name].stats.ap) {
                 this.stats.ap += this.auras[name].stats.ap;
@@ -1009,6 +1015,10 @@ class Player {
         if (this.auras.chastise && this.auras.chastise.timer){
             this.stats.haste *= (1 + this.auras.chastise.mult_stats.haste / 100);
             this.stats.castspeed *= (1 + this.auras.chastise.mult_stats.haste / 100);
+        }
+        if (this.auras.commandersrally && this.auras.commandersrally.timer) {
+            this.stats.haste *= (1 + this.auras.commandersrally.mult_stats.haste / 100);
+            this.stats.castspeed *= (1 + this.auras.commandersrally.mult_stats.haste / 100);
         }
         if (this.auras.crusaderzeal && this.auras.crusaderzeal.timer)
             this.stats.haste *= (1 + this.auras.crusaderzeal.mult_stats.haste / 100);
@@ -1326,7 +1336,8 @@ class Player {
         if (this.auras.gneurological && this.auras.gneurological.firstuse && this.auras.gneurological.timer) this.auras.gneurological.step();
         if (this.auras.coinflip && this.auras.coinflip.timer) this.auras.coinflip.step();
         if (this.auras.flask && this.auras.flask.firstuse && this.auras.flask.timer) this.auras.flask.step();
-        if (this.auras.bloodfury && this.auras.bloodfury.firstuse && this.auras.bloodfury.timer) this.auras.bloodfury.step();
+        if (this.auras.bloodfury && this.auras.bloodfury.timer) this.auras.bloodfury.step();
+        if (this.auras.perception && this.auras.perception.timer) this.auras.perception.step();
         if (this.auras.berserking && this.auras.berserking.firstuse && this.auras.berserking.timer) this.auras.berserking.step();
         if (this.auras.slayer && this.auras.slayer.firstuse && this.auras.slayer.timer) this.auras.slayer.step();
         if (this.auras.spider && this.auras.spider.firstuse && this.auras.spider.timer) this.auras.spider.step();
@@ -1369,8 +1380,8 @@ class Player {
         if (this.mh.windfury && this.mh.windfury.timer) this.mh.windfury.step();
         if (this.trinketproc1 && this.trinketproc1.spell && this.trinketproc1.spell.timer) this.trinketproc1.spell.step();
         if (this.trinketproc2 && this.trinketproc2.spell && this.trinketproc2.spell.timer) this.trinketproc2.spell.step();
-        if (this.attackproc1 && this.attackproc1.spell && this.attackproc1.spell.timer) this.attackproc1.spell.step();
-        if (this.attackproc2 && this.attackproc2.spell && this.attackproc2.spell.timer) this.attackproc2.spell.step();
+        for (let proc of this.attackprocs)
+            if (proc.spell && proc.spell.timer) proc.spell.step();
 
         if (this.auras.enrage && this.auras.enrage.timer) this.auras.enrage.step();
         if (this.auras.potentvenoms && this.auras.potentvenoms.timer) this.auras.potentvenoms.step();
@@ -1407,7 +1418,8 @@ class Player {
         if (this.auras.gneurological && this.auras.gneurological.firstuse && this.auras.gneurological.timer) this.auras.gneurological.end();
         if (this.auras.coinflip && this.auras.coinflip.timer) this.auras.coinflip.end();
         if (this.auras.flask && this.auras.flask.firstuse && this.auras.flask.timer) this.auras.flask.end();
-        if (this.auras.bloodfury && this.auras.bloodfury.firstuse && this.auras.bloodfury.timer) this.auras.bloodfury.end();
+        if (this.auras.bloodfury && this.auras.bloodfury.timer) this.auras.bloodfury.end();
+        if (this.auras.perception && this.auras.perception.timer) this.auras.perception.end();
         if (this.auras.berserking && this.auras.berserking.firstuse && this.auras.berserking.timer) this.auras.berserking.end();
         if (this.auras.slayer && this.auras.slayer.firstuse && this.auras.slayer.timer) this.auras.slayer.end();
         if (this.auras.spider && this.auras.spider.firstuse && this.auras.spider.timer) this.auras.spider.end();
@@ -1451,8 +1463,8 @@ class Player {
         if (this.mh.windfury && this.mh.windfury.timer) this.mh.windfury.end();
         if (this.trinketproc1 && this.trinketproc1.spell && this.trinketproc1.spell.timer) this.trinketproc1.spell.end();
         if (this.trinketproc2 && this.trinketproc2.spell && this.trinketproc2.spell.timer) this.trinketproc2.spell.end();
-        if (this.attackproc1 && this.attackproc1.spell && this.attackproc1.spell.timer) this.attackproc1.spell.end();
-        if (this.attackproc2 && this.attackproc2.spell && this.attackproc2.spell.timer) this.attackproc2.spell.end();
+        for (let proc of this.attackprocs)
+            if (proc.spell && proc.spell.timer) proc.spell.end();
 
         if (this.auras.enrage && this.auras.enrage.timer) this.auras.enrage.end();
         if (this.auras.flurry && this.auras.flurry.timer) this.auras.flurry.end();
@@ -1541,7 +1553,7 @@ class Player {
             else if (this.spells.cleave && this.spells.cleave.cost <= this.rage) {
                 result = this.rollmeleespell(this.spells.cleave);
                 spell = this.spells.cleave;
-                if (adjacent) this.rage -= spell.cost;
+                if (adjacent || !this.adjacent) this.rage -= spell.cost;
             }
             else {
                 result = this.rollweapon(weapon);
@@ -1583,7 +1595,7 @@ class Player {
         weapon.totalprocdmg += procdmg;
         /* start-log */ if (this.logging) this.log(`${spell ? spell.name + ' for' : 'Main hand attack for'} ${~~done} (${Object.keys(RESULT)[result]})${adjacent ? ' (Adjacent)' : ''}`); /* end-log */
 
-        if (spell instanceof Cleave && !adjacent) {
+        if (spell instanceof Cleave && !adjacent && this.adjacent) {
             this.nextswinghs = true;
             done += this.attackmh(weapon, 1, done);
         }
@@ -1760,6 +1772,7 @@ class Player {
         let procdmg = 0;
         let extras = 0;
         let batchedextras = 0;
+        const extrasbefore = this.extraattacks + this.batchedextras;
         if (spell instanceof ThunderClap) return 0;
         if (spell instanceof ShieldSlam) {
             if (result != RESULT.MISS && result != RESULT.DODGE) {
@@ -1834,29 +1847,21 @@ class Player {
                     /* start-log */ if (this.logging) this.log(`Trinket 2 proc`); /* end-log */
                 }
             }
-            if (this.attackproc1 && !this.attackproc1.extra && rng10k() < this.attackproc1.chance) {
-                if (this.attackproc1.magicdmg) {
-                    procdmg += this.attackproc1.chance == 10000 ? this.attackproc1.magicdmg : this.magicproc(this.attackproc1);
+            for (let proc of this.attackprocs) {
+                // Extra attacks roll only once per multi target attack
+                if (proc.extra && damageSoFar) continue;
+                if (rng10k() >= proc.chance) continue;
+                if (proc.extra) {
+                    if (spell) this.batchedextras += proc.extra;
+                    else batchedextras = proc.extra;
+                    /* start-log */ if (this.logging) this.log(`Attack proc extra attack`); /* end-log */
+                    continue;
+                }
+                if (proc.magicdmg) {
+                    procdmg += proc.chance == 10000 ? proc.magicdmg : this.magicproc(proc);
                     /* start-log */ if (this.logging) this.log(`Attack proc for ${procdmg}`); /* end-log */
                 }
-                if (this.attackproc1.spell) this.attackproc1.spell.use();
-            }
-            if (this.attackproc1 && this.attackproc1.extra && !damageSoFar && rng10k() < this.attackproc1.chance) {
-                if (spell) this.batchedextras += this.attackproc1.extra;
-                else batchedextras = this.attackproc1.extra;
-                /* start-log */ if (this.logging) this.log(`Attack proc extra attack`); /* end-log */
-            }
-            if (this.attackproc2 && !this.attackproc2.extra && rng10k() < this.attackproc2.chance) {
-                if (this.attackproc2.magicdmg) {
-                    procdmg += this.attackproc2.chance == 10000 ? this.attackproc2.magicdmg : this.magicproc(this.attackproc2);
-                    /* start-log */ if (this.logging) this.log(`Attack proc for ${procdmg}`); /* end-log */
-                }
-                if (this.attackproc2.spell) this.attackproc2.spell.use();
-            }
-            if (this.attackproc2 && this.attackproc2.extra && !damageSoFar && rng10k() < this.attackproc2.chance) {
-                if (spell) this.batchedextras += this.attackproc2.extra;
-                else batchedextras = this.attackproc2.extra;
-                /* start-log */ if (this.logging) this.log(`Attack proc extra attack`); /* end-log */
+                if (proc.spell) proc.spell.use();
             }
             // Sword spec shouldnt be able to proc itself
             if (this.talents.swordproc && weapon.type == WEAPONTYPE.SWORD && !damageSoFar && this.swordspecstep != step && rng10k() < this.talents.swordproc * 100) {
@@ -1952,7 +1957,8 @@ class Player {
             this.auras.flurry.proc();
         if (!spell && this.mh.windfury && this.mh.windfury.stacks)
             this.mh.windfury.proc();
-        if (this.extraattacks > 0 && this.auras.unrelentingstrikes && !this.auras.unrelentingstrikes.timer) { 
+        // Arms of Thaurissan: every extra attack gained starts the 6 seconds again
+        if (this.auras.unrelentingstrikes && this.extraattacks + this.batchedextras > extrasbefore) {
             this.auras.unrelentingstrikes.use();
         }
         return procdmg;
