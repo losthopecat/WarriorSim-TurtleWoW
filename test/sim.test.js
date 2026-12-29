@@ -205,6 +205,22 @@ for (const root of ['js', 'dist/js']) {
         assert.deepEqual([ctx.merged.mindps, ctx.merged.maxdps, ctx.merged.starttime, ctx.merged.endtime], [1200, 1900, 1200, 1900]);
     });
 
+    test(`${root}: sharpening stones stack with Windfury Totem`, () => {
+        const WINDFURY = 10614, DENSE = 12404, ELEMENTAL = 18262, CONSECRATED = 23122;
+        for (const [preset, slot] of [['preset_dw', 'mainhand'], ['preset_th', 'twohand']]) {
+            const build = (stone, windfury = true) => setup({ root, preset, prepare: ({ enchant, buffs }) => {
+                for (const b of buffs) if (b.group == 'windfury') b.active = windfury && b.id == WINDFURY;
+                for (const i of enchant[slot]) if (i.temp) i.selected = i.id == stone;
+            } }).player;
+            const none = build();
+            assert.ok(none.mh.windfury);
+            assert.equal(build(DENSE).mh.bonusdmg - none.mh.bonusdmg, 8);
+            assert.equal(build(DENSE).mh.bonusdmg, build(DENSE, false).mh.bonusdmg);
+            assert.equal(build(ELEMENTAL).base.crit - none.base.crit, 2);
+            assert.equal(build(CONSECRATED).base.ap - none.base.ap, 108);
+        }
+    });
+
     test(`${root}: presets simulate to a sane DPS`, () => {
         for (const preset of ['preset_dw', 'preset_th']) {
             const r = dps({ root, preset, iterations: 1000 });

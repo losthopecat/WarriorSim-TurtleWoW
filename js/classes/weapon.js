@@ -105,7 +105,9 @@ class Weapon {
             }
         }
 
-        if (!this.windfury && !this.proc2 && tempenchant && (tempenchant.ppm || tempenchant.chance)) {
+        // Windfury Totem replaces stones and oils on the main hand, except on Turtle/Octo where they stack
+        const tempactive = !this.windfury || player.mode == 'turtle';
+        if (tempactive && !this.proc2 && tempenchant && (tempenchant.ppm || tempenchant.chance)) {
             this.proc2 = {};
             if (tempenchant.ppm) this.proc2.chance = ~~(this.speed * tempenchant.ppm / 0.006);
             if (tempenchant.chance) this.proc2.chance = tempenchant.chance * 100;
@@ -117,7 +119,7 @@ class Weapon {
                 this.basebonusdmg += buff.bonusdmg;
         if (enchant && enchant.bonusdmg) 
             this.basebonusdmg += enchant.bonusdmg;
-        if (!this.windfury && tempenchant && tempenchant.bonusdmg)
+        if (tempactive && tempenchant && tempenchant.bonusdmg)
             this.basebonusdmg += tempenchant.bonusdmg;
         this.bonusdmg = this.basebonusdmg;
     }
