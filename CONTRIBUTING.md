@@ -1,30 +1,30 @@
 Setting up development environment
 ==================================
-This project uses gulp 3.9.1 to build, and currently does not work with Node 12+.
-
-On windows you should install [nvm-windows](https://github.com/coreybutler/nvm-windows) and tell it to use Node 11.15.0.
+You need a current LTS version of [Node.js](https://nodejs.org/) (tested with Node 24). Gulp and the other tools are installed by `npm install`.
 
 Install webapp (first time):
 ```bash
-git clone https://github.com/Zebouski/WarriorSim-TurtleWoW.git
+git clone https://github.com/Thrunk112/WarriorSim-TurtleWoW.git
 cd WarriorSim-TurtleWoW
-nvm install 11.15.0
-nvm use 11.15.0
 npm install
 ```
 
 Run webapp (every time):
 ```bash
-nvm use 11.15.0
 npm run dev
 ```
+This serves the sim at http://localhost:3000/turtle.html and rebuilds when you edit files in `js/` or `scss/`. Refresh the page to see changes.
 
-After making code changes and testing that they work, make sure to rebuild the dist/ files and commit them as well:
+The web page loads the files in `dist/`, not `js/`. After making changes, rebuild `dist/`, then run the tests:
 ```bash
 npm run dist
-git add .
-git commit
+npm test
 ```
+`npm test` checks the item data (duplicate IDs, mismatched mainhand/offhand copies, broken sets) and the sim engine, using both `js/` and `dist/`.
+
+`npm run dps` prints the DPS of the built-in presets, which is handy for comparing before and after a change.
+
+Commit the rebuilt `dist/` files along with your changes.
 
 ## Adding Items
 
@@ -131,3 +131,29 @@ Multiple:
 ```
 
 If the item has pretty shitty DPS stats and would only ever be used as part of a resist set, add a `"subsource": "fire",` above the `"resist"` line. This item will not show up unless the user specifically enables the school of resist gear in the settings... so don't put this subsource line on otherwise good items.
+
+## Comparing a raid log with the sim
+
+`tools/compare-log.js` sets up the sim like a warrior in a Chronicle log (gear, enchants, talents, buffs, fight length) and compares the two.
+
+```
+python3 chronicle_export.py https://octo.chronicleclassic.com/instances/<id> --out raidlog_new
+node tools/compare-log.js raidlog_new                      # lists warriors and bosses
+node tools/compare-log.js raidlog_new <player> "<boss>"
+```
+
+The sim page does the same under **Compare Log**, straight from a raid link (Octo only).
+
+- `js/chronicle-log.js` downloads and decodes a log.
+- `js/chronicle.js` translates it into sim settings.
+- `js/chronicle-sim.js` runs the comparison: perfect play, the same with the warrior's time away from the boss, and at the warrior's own pace. It also works out what to fix first.
+- `js/compare-worker.js` and `js/compare.js` are the page's worker and panel.
+- `js/data/fights_octo.js` has the top 100 warriors per boss. `tools/fight-models.js` makes it; refresh it now and then:
+
+```
+node tools/fight-models.js download toplogs    # about 750 logs, 3 GB, 80 minutes; run it again to carry on where it stopped
+node tools/fight-models.js build toplogs       # an hour or more; `build toplogs new` reads only logs added since the last build
+npm run dist
+```
+
+Anything it can't translate is printed under the table.

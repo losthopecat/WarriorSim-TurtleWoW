@@ -903,6 +903,85 @@ var gear = {
   ],
   "neck": [
     {
+      "name": "Talisman of the Sandborn",
+      "str": 8,
+      "agi": 6,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 48,
+      "id": 58095
+    },
+    {
+      "name": "Talisman of Evasion",
+      "agi": 13,
+      "dodge": 1,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 58,
+      "id": 13177
+    },
+    {
+      "name": "Woven Ivy Necklace",
+      "agi": 9,
+      "sta": 10,
+      "str": 6,
+      "source": "Quest",
+      "phase": 1,
+      "q": 3,
+      "i": 51,
+      "id": 19159
+    },
+    {
+      "name": "Lost Dark Iron Chain",
+      "sta": 16,
+      "defense": 8,
+      "ac": 100,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 65,
+      "id": 81263
+    },
+    {
+      "name": "Medallion of Steadfast Might",
+      "sta": 13,
+      "str": 9,
+      "dodge": 1,
+      "defense": 8,
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 68,
+      "id": 17065
+    },
+    {
+      "name": "Battlecharger's Insignia",
+      "sta": 23,
+      "str": 10,
+      "source": "PVP",
+      "phase": 7,
+      "q": 4,
+      "i": 65,
+      "id": 35006
+    },
+    {
+      "name": "Talisman of Binding Shard",
+      "str": 13,
+      "sta": 8,
+      "agi": 5,
+      "resist": {
+        "fire": 24,
+        "nature": 24
+      },
+      "source": "MC",
+      "phase": 1,
+      "q": 5,
+      "i": 80,
+      "id": 17782
+    },
+    {
       "name": "Crocolisk Tooth Necklace",
       "source": "Dungeon",
       "ap": 24,
@@ -1319,6 +1398,55 @@ var gear = {
     }
   ],
   "shoulder": [
+    {
+      "name": "Greymane Shoulders",
+      "str": 12,
+      "sta": 12,
+      "hit": 1,
+      "ac": 403,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 51,
+      "id": 61324
+    },
+    {
+      "name": "Ebonsteel Spaulders",
+      "sta": 16,
+      "agi": 7,
+      "str": 6,
+      "ac": 553,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 59,
+      "id": 12557
+    },
+    {
+      "name": "Pauldrons of the Elite Guard",
+      "str": 8,
+      "agi": 7,
+      "sta": 14,
+      "defense": 8,
+      "ac": 588,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 65,
+      "id": 60433
+    },
+    {
+      "name": "Highlander's Plate Spaulders",
+      "str": 22,
+      "sta": 20,
+      "agi": 18,
+      "ac": 602,
+      "source": "PVP",
+      "phase": 4,
+      "q": 4,
+      "i": 71,
+      "id": 20057
+    },
     {
       "name": "Combatant's Plate Shoulderguards",
       "str": 13,
@@ -2049,6 +2177,52 @@ var gear = {
   ],
   "back": [
     {
+      "name": "Redoubt Cloak",
+      "sta": 15,
+      "defense": 7,
+      "ac": 45,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 63,
+      "id": 18495
+    },
+    {
+      "name": "Overlord's Embrace",
+      "sta": 10,
+      "defense": 7,
+      "ac": 140,
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 71,
+      "id": 19888
+    },
+    {
+      "name": "Shadow Prowler's Cloak",
+      "agi": 17,
+      "sta": 7,
+      "ac": 45,
+      "source": "Dungeon",
+      "phase": 5,
+      "q": 3,
+      "i": 63,
+      "id": 22269
+    },
+    {
+      "name": "Onyxia Scale Cloak",
+      "sta": 7,
+      "ac": 43,
+      "resist": {
+        "fire": 16
+      },
+      "source": "Crafting",
+      "phase": 1,
+      "q": 3,
+      "i": 60,
+      "id": 15138
+    },
+    {
       "name": "Drape of the Herd",
       "crit": 1,
       "str": 10,
@@ -2596,6 +2770,35 @@ var gear = {
     },
   ],
   "chest": [
+    {
+      "name": "Breastplate of the Lost Champion",
+      "str": 16,
+      "agi": 10,
+      "sta": 23,
+      "defense": 6,
+      "ac": 804,
+      "resist": {
+        "shadow": 8
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 66,
+      "id": 61037
+    },
+    {
+      "name": "Guard-Captain's Chestplate",
+      "str": 12,
+      "agi": 10,
+      "sta": 20,
+      "defense": 8,
+      "ac": 657,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 65,
+      "id": 60426
+    },
         {
       "name": "Combatant's Plate Armor",
       "str": 15,
@@ -3489,6 +3692,56 @@ var gear = {
   ],
   "wrist": [
     {
+      "name": "Dragonbone Wristguards",
+      "sta": 20,
+      "str": 10,
+      "parry": 1,
+      "ac": 370,
+      "source": "Quest",
+      "phase": 5,
+      "q": 4,
+      "i": 65,
+      "id": 20616
+    },
+    {
+      "name": "Arcanite Shackles",
+      "sta": 10,
+      "str": 12,
+      "defense": 5,
+      "ac": 291,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 60,
+      "id": 60429
+    },
+    {
+      "name": "Pyremail Wristguards",
+      "ac": 148,
+      "resist": {
+        "fire": 10
+      },
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 57,
+      "id": 11765
+    },
+    {
+      "name": "Wingbone Vambraces",
+      "str": 19,
+      "crit": 1,
+      "ac": 375,
+      "resist": {
+        "fire": 10
+      },
+      "phase": 7,
+      "source": "Other",
+      "q": 4,
+      "i": 76,
+      "id": 33080
+    },
+    {
       "name": "Bracers of the Demonic Hunt (vs Demons)",
       "ap": 14,
       "agi": 7,
@@ -4061,6 +4314,32 @@ var gear = {
     }
   ],
   "hands": [
+    {
+      "name": "Bloodsoaked Gauntlets",
+      "str": 17,
+      "sta": 14,
+      "defense": 5,
+      "dodge": 1,
+      "ac": 460,
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 71,
+      "id": 19894
+    },
+    {
+      "name": "Gauntlets of the Elite Guard",
+      "str": 10,
+      "agi": 8,
+      "sta": 15,
+      "defense": 5,
+      "ac": 424,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 65,
+      "id": 60432
+    },
     {
       "name": "Combatant's Plate Gauntlets",
       "str": 14,
@@ -4919,6 +5198,43 @@ var gear = {
   ],
   "waist": [
     {
+      "name": "Ancient Clutch",
+      "sta": 13,
+      "str": 9,
+      "defense": 8,
+      "parry": 1,
+      "ac": 386,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 66,
+      "id": 50428
+    },
+    {
+      "name": "Highlander's Plate Girdle",
+      "str": 17,
+      "sta": 12,
+      "crit": 1,
+      "ac": 414,
+      "source": "PVP",
+      "phase": 4,
+      "q": 4,
+      "i": 68,
+      "id": 20041
+    },
+    {
+      "name": "Campaigner's Belt",
+      "sta": 25,
+      "str": 15,
+      "agi": 12,
+      "ac": 415,
+      "source": "PVP",
+      "phase": 7,
+      "q": 4,
+      "i": 67,
+      "id": 35009
+    },
+    {
       "name": "Girdle of Might",
       "str": 25,
       "sta": 10,
@@ -5630,6 +5946,61 @@ var gear = {
     }
   ],
   "legs": [
+    {
+      "name": "Savage Gladiator Leggings",
+      "sta": 19,
+      "agi": 18,
+      "str": 12,
+      "ac": 296,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 57,
+      "id": 11728
+    },
+    {
+      "name": "Outrider's Plate Legguards",
+      "str": 31,
+      "sta": 30,
+      "crit": 1,
+      "hit": 1,
+      "ac": 703,
+      "source": "PVP",
+      "phase": 6,
+      "q": 4,
+      "i": 71,
+      "id": 22651
+    },
+    {
+      "name": "Greaves of the Elite Guard",
+      "str": 14,
+      "agi": 9,
+      "sta": 20,
+      "defense": 8,
+      "ac": 603,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 65,
+      "id": 60434
+    },
+    {
+      "name": "Flamewaker Legplates",
+      "sta": 22,
+      "str": 18,
+      "dodge": 1,
+      "defense": 9,
+      "ac": 674,
+      "resist": {
+        "fire": 11,
+        "shadow": 11
+      },
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 68,
+      "id": 18861
+    },
     {
       "name": "Trousers of the Unruly Youth",
       "agi": 8,
@@ -6560,6 +6931,53 @@ var gear = {
   ],
   "feet": [
     {
+      "name": "Highlander's Plate Greaves",
+      "str": 14,
+      "sta": 15,
+      "agi": 14,
+      "ac": 511,
+      "source": "PVP",
+      "phase": 4,
+      "q": 4,
+      "i": 68,
+      "id": 20048
+    },
+    {
+      "name": "Bloodsoaked Greaves",
+      "sta": 25,
+      "agi": 8,
+      "defense": 5,
+      "ac": 486,
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 68,
+      "id": 19913
+    },
+    {
+      "name": "Greaves of the Moon",
+      "str": 13,
+      "sta": 6,
+      "hit": 1,
+      "ac": 367,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 57,
+      "id": 42370
+    },
+    {
+      "name": "Temporal Bronze Boots",
+      "agi": 8,
+      "sta": 23,
+      "ac": 507,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 65,
+      "id": 61007
+    },
+    {
       "name": "Plaguewalker Boots",
       "str": 13,
       "agi": 13,
@@ -7328,6 +7746,188 @@ var gear = {
   ],
   "finger1": [
     {
+      "name": "Blue Starfire",
+      "agi": 8,
+      "str": 7,
+      "sta": 5,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 56,
+      "id": 55258
+    },
+    {
+      "name": "Blackthorn Band",
+      "sta": 13,
+      "resist": {
+        "nature": 10
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 66,
+      "id": 61051
+    },
+    {
+      "name": "Golden Jade Ring",
+      "crit": 1,
+      "resist": {
+        "nature": 5
+      },
+      "source": "Crafting",
+      "phase": 7,
+      "q": 3,
+      "i": 45,
+      "id": 56053
+    },
+    {
+      "name": "Naglering",
+      "sta": 10,
+      "defense": 5,
+      "ac": 50,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 59,
+      "id": 11669
+    },
+    {
+      "name": "Royal Signet of Blackwald II",
+      "agi": 10,
+      "str": 9,
+      "sta": 10,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 66,
+      "id": 61262
+    },
+    {
+      "name": "Heavy Dark Iron Ring",
+      "sta": 20,
+      "defense": 5,
+      "ac": 110,
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 66,
+      "id": 18879
+    },
+    {
+      "name": "Flameforged Lugnut",
+      "str": 18,
+      "resist": {
+        "fire": 5
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 57,
+      "id": 60561
+    },
+    {
+      "name": "Band of the Penitent",
+      "crit": 1,
+      "source": "Quest",
+      "phase": 1,
+      "q": 3,
+      "i": 61,
+      "id": 13217
+    },
+    {
+      "name": "Sizzling Pyrestone Aureole",
+      "sta": 15,
+      "resist": {
+        "fire": 15,
+        "shadow": 15
+      },
+      "proc": {
+        "chance": 100,
+        "magic": true,
+        "dmg": 2
+      },
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 66,
+      "id": 58209
+    },
+    {
+      "name": "Myrmidon's Signet",
+      "sta": 17,
+      "str": 10,
+      "agi": 7,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 4,
+      "i": 58,
+      "id": 2246
+    },
+    {
+      "name": "Overlord's Onyx Band",
+      "sta": 11,
+      "dodge": 1,
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 68,
+      "id": 19912
+    },
+    {
+      "name": "Overlord's Crimson Band",
+      "str": 9,
+      "sta": 10,
+      "agi": 8,
+      "defense": 7,
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 71,
+      "id": 19873
+    },
+    {
+      "name": "Ocean's Breeze",
+      "agi": 7,
+      "str": 4,
+      "sta": 4,
+      "resist": {
+        "fire": 15
+      },
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 63,
+      "id": 18399
+    },
+    {
+      "name": "Nethershard Band",
+      "ap": 24,
+      "crit": 1,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 63,
+      "id": 55479
+    },
+    {
+      "name": "Ring of Binding",
+      "sta": 16,
+      "defense": 6,
+      "ac": 125,
+      "resist": {
+        "fire": 5,
+        "nature": 5,
+        "frost": 5,
+        "shadow": 5,
+        "arcane": 5
+      },
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 76,
+      "id": 18813
+    },
+    {
       "name": "Signet of the Dreadnaught",
       "str": 22,
       "crit": 1,
@@ -7815,6 +8415,188 @@ var gear = {
     }
   ],
   "finger2": [
+    {
+      "name": "Blue Starfire",
+      "agi": 8,
+      "str": 7,
+      "sta": 5,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 56,
+      "id": 55258
+    },
+    {
+      "name": "Blackthorn Band",
+      "sta": 13,
+      "resist": {
+        "nature": 10
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 66,
+      "id": 61051
+    },
+    {
+      "name": "Golden Jade Ring",
+      "crit": 1,
+      "resist": {
+        "nature": 5
+      },
+      "source": "Crafting",
+      "phase": 7,
+      "q": 3,
+      "i": 45,
+      "id": 56053
+    },
+    {
+      "name": "Naglering",
+      "sta": 10,
+      "defense": 5,
+      "ac": 50,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 59,
+      "id": 11669
+    },
+    {
+      "name": "Royal Signet of Blackwald II",
+      "agi": 10,
+      "str": 9,
+      "sta": 10,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 66,
+      "id": 61262
+    },
+    {
+      "name": "Heavy Dark Iron Ring",
+      "sta": 20,
+      "defense": 5,
+      "ac": 110,
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 66,
+      "id": 18879
+    },
+    {
+      "name": "Flameforged Lugnut",
+      "str": 18,
+      "resist": {
+        "fire": 5
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 57,
+      "id": 60561
+    },
+    {
+      "name": "Band of the Penitent",
+      "crit": 1,
+      "source": "Quest",
+      "phase": 1,
+      "q": 3,
+      "i": 61,
+      "id": 13217
+    },
+    {
+      "name": "Sizzling Pyrestone Aureole",
+      "sta": 15,
+      "resist": {
+        "fire": 15,
+        "shadow": 15
+      },
+      "proc": {
+        "chance": 100,
+        "magic": true,
+        "dmg": 2
+      },
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 66,
+      "id": 58209
+    },
+    {
+      "name": "Myrmidon's Signet",
+      "sta": 17,
+      "str": 10,
+      "agi": 7,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 4,
+      "i": 58,
+      "id": 2246
+    },
+    {
+      "name": "Overlord's Onyx Band",
+      "sta": 11,
+      "dodge": 1,
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 68,
+      "id": 19912
+    },
+    {
+      "name": "Overlord's Crimson Band",
+      "str": 9,
+      "sta": 10,
+      "agi": 8,
+      "defense": 7,
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 71,
+      "id": 19873
+    },
+    {
+      "name": "Ocean's Breeze",
+      "agi": 7,
+      "str": 4,
+      "sta": 4,
+      "resist": {
+        "fire": 15
+      },
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 63,
+      "id": 18399
+    },
+    {
+      "name": "Nethershard Band",
+      "ap": 24,
+      "crit": 1,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 63,
+      "id": 55479
+    },
+    {
+      "name": "Ring of Binding",
+      "sta": 16,
+      "defense": 6,
+      "ac": 125,
+      "resist": {
+        "fire": 5,
+        "nature": 5,
+        "frost": 5,
+        "shadow": 5,
+        "arcane": 5
+      },
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 76,
+      "id": 18813
+    },
     {
       "name": "Signet of the Dreadnaught",
       "str": 22,
@@ -8304,6 +9086,216 @@ var gear = {
   ],
   "trinket1": [
     {
+      "name": "Sigil of Authority",
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 57,
+      "id": 35005
+    },
+    {
+      "name": "Force of Will",
+      "defense": 7,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 60,
+      "id": 11810
+    },
+    {
+      "name": "Insignia of the Alliance",
+      "source": "PVP",
+      "phase": 1,
+      "q": 3,
+      "i": 60,
+      "id": 18854
+    },
+    {
+      "name": "Onyxian Brood Egg (whelp not simulated)",
+      "source": "Onyxia",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33151
+    },
+    {
+      "name": "Araxxna's Husk",
+      "sta": 15,
+      "dodge": 1,
+      "ac": 140,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 68,
+      "id": 61816
+    },
+    {
+      "name": "Scale of the Wakener",
+      "dodge": 2,
+      "resist": {
+        "nature": 15
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 65105
+    },
+    {
+      "name": "Rune of the Wildhammer Clan",
+      "hit": 1,
+      "source": "Quest",
+      "phase": 7,
+      "q": 2,
+      "i": 51,
+      "id": 51755
+    },
+    {
+      "name": "Onyxia Blood Talisman",
+      "parry": 2,
+      "defense": 7,
+      "resist": {
+        "fire": 15
+      },
+      "source": "Onyxia",
+      "phase": 1,
+      "q": 4,
+      "i": 74,
+      "id": 18406
+    },
+    {
+      "name": "Flask of Petrified Gold",
+      "sta": 15,
+      "procmod": 1.25,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33081
+    },
+    {
+      "name": "Lifegiving Gem",
+      "source": "BWL",
+      "phase": 3,
+      "q": 4,
+      "i": 76,
+      "id": 19341
+    },
+    {
+      "name": "Zandalarian Hero Badge",
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 68,
+      "id": 19948
+    },
+    {
+      "name": "Grail of Forgotten Memories",
+      "sta": 11,
+      "haste": 1,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 59,
+      "id": 55363
+    },
+    {
+      "name": "The Lion Horn of Stormwind (party buff not simulated)",
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 63,
+      "id": 14557
+    },
+    {
+      "name": "Gnomish Battle Chicken (haste buff not simulated)",
+      "source": "Crafting",
+      "phase": 1,
+      "q": 2,
+      "i": 46,
+      "id": 10725
+    },
+    {
+      "name": "Ignited Obsidian Scale",
+      "resist": {
+        "fire": 20
+      },
+      "source": "Onyxia",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33153
+    },
+    {
+      "name": "Badge of Shadowforge",
+      "ap": 18,
+      "ac": 50,
+      "resist": {
+        "fire": 18
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 58,
+      "id": 60668
+    },
+    {
+      "name": "Styleen's Impeding Scarab",
+      "defense": 13,
+      "source": "BWL",
+      "phase": 3,
+      "q": 4,
+      "i": 76,
+      "id": 19431
+    },
+    {
+      "name": "Royal Seal of Eldre'Thalas",
+      "ap": 30,
+      "defense": 8,
+      "resist": {
+        "fire": 10
+      },
+      "source": "Quest",
+      "phase": 1,
+      "q": 4,
+      "i": 62,
+      "id": 18466
+    },
+    {
+      "name": "Runed Wardstone",
+      "sta": 12,
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 66,
+      "id": 58238
+    },
+    {
+      "name": "Shawl of the Castellan",
+      "haste": 2,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 72,
+      "id": 61299
+    },
+    {
+      "name": "Battle Standard of the Broodcommander",
+      "source": "Onyxia",
+      "resist": {
+        "fire": 7,
+        "shadow": 7
+      },
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33149,
+      "proc": {
+        "chance": 2,
+        "spell": "CommandersRally"
+      }
+    },
+    {
       "name": "Vial of Potent Venoms (Assumed 50% proc chance)",
       "source": "LowerKara",
       "phase": "7",
@@ -8648,6 +9640,216 @@ var gear = {
   ],
   "trinket2": [
     {
+      "name": "Sigil of Authority",
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 57,
+      "id": 35005
+    },
+    {
+      "name": "Force of Will",
+      "defense": 7,
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 60,
+      "id": 11810
+    },
+    {
+      "name": "Insignia of the Alliance",
+      "source": "PVP",
+      "phase": 1,
+      "q": 3,
+      "i": 60,
+      "id": 18854
+    },
+    {
+      "name": "Onyxian Brood Egg (whelp not simulated)",
+      "source": "Onyxia",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33151
+    },
+    {
+      "name": "Araxxna's Husk",
+      "sta": 15,
+      "dodge": 1,
+      "ac": 140,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 68,
+      "id": 61816
+    },
+    {
+      "name": "Scale of the Wakener",
+      "dodge": 2,
+      "resist": {
+        "nature": 15
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 65105
+    },
+    {
+      "name": "Rune of the Wildhammer Clan",
+      "hit": 1,
+      "source": "Quest",
+      "phase": 7,
+      "q": 2,
+      "i": 51,
+      "id": 51755
+    },
+    {
+      "name": "Onyxia Blood Talisman",
+      "parry": 2,
+      "defense": 7,
+      "resist": {
+        "fire": 15
+      },
+      "source": "Onyxia",
+      "phase": 1,
+      "q": 4,
+      "i": 74,
+      "id": 18406
+    },
+    {
+      "name": "Flask of Petrified Gold",
+      "sta": 15,
+      "procmod": 1.25,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33081
+    },
+    {
+      "name": "Lifegiving Gem",
+      "source": "BWL",
+      "phase": 3,
+      "q": 4,
+      "i": 76,
+      "id": 19341
+    },
+    {
+      "name": "Zandalarian Hero Badge",
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 68,
+      "id": 19948
+    },
+    {
+      "name": "Grail of Forgotten Memories",
+      "sta": 11,
+      "haste": 1,
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 59,
+      "id": 55363
+    },
+    {
+      "name": "The Lion Horn of Stormwind (party buff not simulated)",
+      "source": "Dungeon",
+      "phase": 1,
+      "q": 3,
+      "i": 63,
+      "id": 14557
+    },
+    {
+      "name": "Gnomish Battle Chicken (haste buff not simulated)",
+      "source": "Crafting",
+      "phase": 1,
+      "q": 2,
+      "i": 46,
+      "id": 10725
+    },
+    {
+      "name": "Ignited Obsidian Scale",
+      "resist": {
+        "fire": 20
+      },
+      "source": "Onyxia",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33153
+    },
+    {
+      "name": "Badge of Shadowforge",
+      "ap": 18,
+      "ac": 50,
+      "resist": {
+        "fire": 18
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 58,
+      "id": 60668
+    },
+    {
+      "name": "Styleen's Impeding Scarab",
+      "defense": 13,
+      "source": "BWL",
+      "phase": 3,
+      "q": 4,
+      "i": 76,
+      "id": 19431
+    },
+    {
+      "name": "Royal Seal of Eldre'Thalas",
+      "ap": 30,
+      "defense": 8,
+      "resist": {
+        "fire": 10
+      },
+      "source": "Quest",
+      "phase": 1,
+      "q": 4,
+      "i": 62,
+      "id": 18466
+    },
+    {
+      "name": "Runed Wardstone",
+      "sta": 12,
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 66,
+      "id": 58238
+    },
+    {
+      "name": "Shawl of the Castellan",
+      "haste": 2,
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 72,
+      "id": 61299
+    },
+    {
+      "name": "Battle Standard of the Broodcommander",
+      "source": "Onyxia",
+      "resist": {
+        "fire": 7,
+        "shadow": 7
+      },
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33149,
+      "proc": {
+        "chance": 2,
+        "spell": "CommandersRally"
+      }
+    },
+    {
       "name": "Vial of Potent Venoms (Assumed 50% proc chance)",
       "source": "LowerKara",
       "phase": "7",
@@ -8990,6 +10192,31 @@ var gear = {
     },
   ],
   "ranged": [
+    {
+      "name": "Vials of Volatile Acid",
+      "str": 8,
+      "resist": {
+        "nature": 10
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 76,
+      "id": 33078
+    },
+    {
+      "name": "Dark Iron Desecrator",
+      "crit": 1,
+      "resist": {
+        "fire": 10,
+        "shadow": 10
+      },
+      "source": "Other",
+      "phase": 7,
+      "q": 4,
+      "i": 65,
+      "id": 61068
+    },
     {
       "name": "Dragonhunter Javelin",
       "crit": 1,
@@ -9457,6 +10684,140 @@ var gear = {
     }
   ],
   "mainhand": [
+    {
+      "name": "Partisan's Punisher",
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Mace",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33887
+    },
+    {
+      "name": "Partisan's Handaxe",
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Axe",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33888
+    },
+    {
+      "name": "Partisan's Swiftblade",
+      "haste": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 74,
+      "maxdmg": 119,
+      "speed": 1.8,
+      "type": "Sword",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33892
+    },
+    {
+      "name": "Partisan's Dirk",
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 83,
+      "maxdmg": 131,
+      "speed": 2,
+      "type": "Dagger",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33893
+    },
+    {
+      "name": "Assassination Blade",
+      "crit": 1,
+      "str": 3,
+      "mindmg": 71,
+      "maxdmg": 132,
+      "speed": 2.7,
+      "type": "Sword",
+      "source": "Other",
+      "phase": 1,
+      "q": 3,
+      "i": 57,
+      "id": 13036
+    },
+    {
+      "name": "Partisan's Right Hand Blade (MH)",
+      "Mainhand": true,
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Fist",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33890
+    },
+    {
+      "name": "Bloodlord's Defender",
+      "Mainhand": true,
+      "sta": 15,
+      "ac": 80,
+      "mindmg": 64,
+      "maxdmg": 119,
+      "speed": 1.9,
+      "type": "Sword",
+      "source": "ZG",
+      "phase": 4,
+      "q": 4,
+      "i": 66,
+      "id": 19867
+    },
+    {
+      "name": "Azuresong Mageblade",
+      "Mainhand": true,
+      "sta": 7,
+      "mindmg": 89,
+      "maxdmg": 164,
+      "speed": 2.4,
+      "type": "Sword",
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 71,
+      "id": 17103
+    },
+    {
+      "name": "Partisan's Longsword",
+      "sta": 8,
+      "crit": 1,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Sword",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33886
+    },
     {
       "name": "Hedgecutter",
       "str": 5,
@@ -10079,7 +11440,7 @@ var gear = {
       "proc": {
         "ppm": 1,
         "magic": true,
-        "dmg": 56,
+        "dmg": 51,
         "coeff": 1
       }
     },
@@ -10397,6 +11758,9 @@ var gear = {
       "speed": 1.3,
       "type": "Dagger",
       "source": "Other",
+      "resist": {
+        "fire": 10
+      },
       "phase": 1,
       "q": 4,
       "i": 63,
@@ -10512,9 +11876,9 @@ var gear = {
     },
     {
       "name": "Emerald Dragonfang *Classic PPM",
-      "agi": 12,
-      "mindmg": 66,
-      "maxdmg": 123,
+      "agi": 13,
+      "mindmg": 72,
+      "maxdmg": 135,
       "speed": 1.8,
       "type": "Dagger",
       "source": "Ysondre",
@@ -11803,6 +13167,111 @@ var gear = {
   ],
   "offhand": [
     {
+      "name": "Partisan's Punisher",
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Mace",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33887
+    },
+    {
+      "name": "Partisan's Handaxe",
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Axe",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33888
+    },
+    {
+      "name": "Partisan's Swiftblade",
+      "haste": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 74,
+      "maxdmg": 119,
+      "speed": 1.8,
+      "type": "Sword",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33892
+    },
+    {
+      "name": "Partisan's Dirk",
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 83,
+      "maxdmg": 131,
+      "speed": 2,
+      "type": "Dagger",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33893
+    },
+    {
+      "name": "Assassination Blade",
+      "crit": 1,
+      "str": 3,
+      "mindmg": 71,
+      "maxdmg": 132,
+      "speed": 2.7,
+      "type": "Sword",
+      "source": "Other",
+      "phase": 1,
+      "q": 3,
+      "i": 57,
+      "id": 13036
+    },
+    {
+      "name": "Partisan's Left Hand Blade (OH)",
+      "Offhand": true,
+      "crit": 1,
+      "sta": 8,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Fist",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33889
+    },
+    {
+      "name": "Partisan's Longsword",
+      "sta": 8,
+      "crit": 1,
+      "ap": 24,
+      "mindmg": 122,
+      "maxdmg": 189,
+      "speed": 2.9,
+      "type": "Sword",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33886
+    },
+    {
       "name": "Fist of the Flamewaker",
       "offhand": true,
       "agi": 16,
@@ -12080,7 +13549,7 @@ var gear = {
       "i": 68,
       "id": 83564,
       "proc": {
-        "ppm": 0.6,
+        "ppm": 0.4,
         "spell": "Tempest"
       }
     },
@@ -12268,7 +13737,7 @@ var gear = {
       "phase": 7,
       "q": 4,
       "i": 68,
-      "id": 13246
+      "id": 81004
     },
     {
       "name": "Argent Avenger (vs Undead) *Classic PPM",
@@ -12287,7 +13756,7 @@ var gear = {
       }
     },
     {
-      "name": "Ancient Hakkari Manslayer",
+      "name": "Ancient Hakkari Manslayer *Classic PPM",
       "mindmg": 69,
       "maxdmg": 130,
       "speed": 2,
@@ -12594,9 +14063,9 @@ var gear = {
       "name": "Core Hound Tooth",
       "crit": 1,
       "sta": 9,
-      "ap": 20,
-      "mindmg": 57,
-      "maxdmg": 107,
+      "ap": 22,
+      "mindmg": 59,
+      "maxdmg": 109,
       "speed": 1.6,
       "type": "Dagger",
       "source": "MC",
@@ -13353,6 +14822,7 @@ var gear = {
       "crit": 1,
       "hit": 1,
       "ap": 26,
+      "sta": 7,
       "mindmg": 76,
       "maxdmg": 133,
       "speed": 1.6,
@@ -13393,11 +14863,11 @@ var gear = {
     },
     {
       "name": "Nightmare Blade",
-      "sta": 9,
-      "ap": 32,
-      "ac": 70,
-      "mindmg": 99,
-      "maxdmg": 185,
+      "sta": 10,
+      "ap": 34,
+      "ac": 75,
+      "mindmg": 112,
+      "maxdmg": 198,
       "speed": 2.7,
       "type": "Sword",
       "source": "Taerar",
@@ -13438,7 +14908,7 @@ var gear = {
     },
     {
       "name": "Veteran's Swift Blade",
-      "crit": 1,
+      "haste": 1,
       "sta": 12,
       "ap": 28,
       "mindmg": 96,
@@ -13505,7 +14975,7 @@ var gear = {
       "source": "ZG",
       "phase": 4,
       "q": 3,
-      "i": 63,
+      "i": 68,
       "id": 19901,
       "proc": {
         "ppm": 1,
@@ -13657,7 +15127,7 @@ var gear = {
       "sta": 12
     },
     {
-      "name": "Rivenspike *Classic PPM",
+      "name": "Rivenspike",
       "mindmg": 77,
       "maxdmg": 144,
       "speed": 2.9,
@@ -13668,7 +15138,7 @@ var gear = {
       "i": 58,
       "id": 13286,
       "proc": {
-        "ppm": 1,
+        "ppm": 5,
         "spell": "Rivenspike"
       }
     },
@@ -13750,6 +15220,84 @@ var gear = {
     }
   ],
   "twohand": [
+    {
+      "name": "Partisan's Claymore",
+      "crit": 1,
+      "str": 24,
+      "sta": 36,
+      "mindmg": 186,
+      "maxdmg": 346,
+      "speed": 3.8,
+      "type": "Sword",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33879
+    },
+    {
+      "name": "Partisan's Sunderer",
+      "crit": 1,
+      "str": 24,
+      "sta": 36,
+      "mindmg": 186,
+      "maxdmg": 346,
+      "speed": 3.8,
+      "type": "Axe",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33882
+    },
+    {
+      "name": "Partisan's Glaive",
+      "crit": 1,
+      "str": 24,
+      "sta": 36,
+      "mindmg": 186,
+      "maxdmg": 346,
+      "speed": 3.8,
+      "type": "Polearm",
+      "source": "PVP",
+      "phase": 2,
+      "q": 4,
+      "i": 72,
+      "id": 33884
+    },
+    {
+      "name": "Sharpened Iron Bar",
+      "hit": 1,
+      "crit": 1,
+      "str": 15,
+      "sta": 16,
+      "mindmg": 155,
+      "maxdmg": 233,
+      "speed": 3.6,
+      "type": "Polearm",
+      "source": "Other",
+      "phase": 7,
+      "q": 3,
+      "i": 63,
+      "id": 61595
+    },
+    {
+      "name": "Shadowstrike *Estimated PPM",
+      "mindmg": 163,
+      "maxdmg": 247,
+      "speed": 3.1,
+      "type": "Polearm",
+      "source": "MC",
+      "phase": 1,
+      "q": 4,
+      "i": 66,
+      "id": 17074,
+      "proc": {
+        "ppm": 2.3,
+        "magic": true,
+        "dmg": 140
+      }
+    },
     {
       "name": "Shadowbringer",
       "mindmg": 170,

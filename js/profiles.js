@@ -366,6 +366,8 @@ SIM.PROFILES = {
                 if (typeof spell.secondarystance !== 'undefined') obj.secondarystance = spell.secondarystance;
                 if (typeof spell.swingpercent !== 'undefined') obj.swingpercent = spell.swingpercent;
                 if (typeof spell.swingpercentactive !== 'undefined') obj.swingpercentactive = spell.swingpercentactive;
+                if (typeof spell.wwcd !== 'undefined') obj.wwcd = spell.wwcd;
+                if (typeof spell.wwcdactive !== 'undefined') obj.wwcdactive = spell.wwcdactive;
                 if (typeof spell.hasFlurry !== 'undefined') obj.hasFlurry = spell.hasFlurry;
                 minified.rotation.push(obj);
             }
@@ -464,6 +466,8 @@ SIM.PROFILES = {
                     if (typeof newspell.secondarystance !== 'undefined') spell.secondarystance = newspell.secondarystance;
                     if (typeof newspell.swingpercent !== 'undefined') spell.swingpercent = newspell.swingpercent;
                     if (typeof newspell.swingpercentactive !== 'undefined') spell.swingpercentactive = newspell.swingpercentactive;
+                    if (typeof newspell.wwcd !== 'undefined') spell.wwcd = newspell.wwcd;
+                    if (typeof newspell.wwcdactive !== 'undefined') spell.wwcdactive = newspell.wwcdactive;
                     if (typeof newspell.hasFlurry !== 'undefined') spell.hasFlurry = newspell.hasFlurry;
                 }
                 else {

@@ -24,6 +24,7 @@ class Spell {
         if (spell.minrageactive) this.minrage = parseInt(spell.minrage);
         if (spell.maxrageactive) this.maxrage = parseInt(spell.maxrage);
         if (spell.maincdactive) this.maincd = parseInt(spell.maincd) * 1000;
+        if (spell.wwcdactive) this.wwcd = parseFloat(spell.wwcd) * 1000;
         if (spell.cooldown) this.cooldown = parseInt(spell.cooldown) || 0;
         if (spell.durationactive) this.cooldown = Math.max(parseInt(spell.duration), this.cooldown);
         if (spell.value1) this.value1 = parseInt(spell.value1);
@@ -250,7 +251,7 @@ class Bloodrage extends Spell {
     use() {
         this.timer = this.cooldown * 1000;
         let oldRage = this.player.rage;
-        this.player.rage = Math.min(this.player.rage + this.rage, 100);
+        this.player.rage = Math.min(this.player.rage + this.rage, this.player.ragecap);
         this.player.auras.bloodrage.use();
         this.maxdelay = rng(this.player.reactionmin, this.player.reactionmax);
         if (this.player.mode == "turtle" && this.player.talents.enrage)
@@ -349,6 +350,7 @@ class SunderArmor extends Spell {
         if (this.player.mode == "turtle")
             this.cost = 10 - (player.brotherhoodthreeset ? 5 : 0);
         this.stacks = 0;
+        this.landed = 0;
         this.nocrit = true;
     }
     use() {
@@ -356,6 +358,7 @@ class SunderArmor extends Spell {
         this.player.rage -= this.cost;
         this.timer = this.cooldown * 1000;
         this.stacks = Math.min(6, this.stacks + 1);
+        this.landed++;
         if (this.player.homunculi || this.player.exposed) this.stacks = 6;
         this.maxdelay = rng(this.player.reactionmin, this.player.reactionmax);
     }
@@ -369,10 +372,11 @@ class SunderArmor extends Spell {
     canUse() {
         return !this.timer && !this.player.timer && this.cost <= this.player.rage && this.player.rage >= this.minrage &&
             (!this.minrage || this.player.rage >= this.minrage) &&
-            (!this.globals || this.stacks < this.globals);
+            (!this.globals || Math.max(this.stacks, this.landed) < this.globals);
     }
     failed() {
         this.stacks--;
+        this.landed--;
     }
 }
 
@@ -564,7 +568,7 @@ class BerserkerRage extends Spell {
         this.timer = this.cooldown * 1000;
         let oldRage = this.player.rage;
         if (!this.player.isValidStance('zerk')) this.player.switch('zerk');
-        this.player.rage = Math.min(this.player.rage + this.rage, 100);
+        this.player.rage = Math.min(this.player.rage + this.rage, this.player.ragecap);
         this.player.auras.berserkerrage.use();
         this.maxdelay = rng(this.player.reactionmin, this.player.reactionmax);
         if (this.player.auras.consumedrage && oldRage < 60 && this.player.rage >= 60)
@@ -614,7 +618,7 @@ class RagePotion extends Spell {
     use() {
         this.timer = this.cooldown * 1000;
         let oldRage = this.player.rage;
-        this.player.rage = Math.min(this.player.rage + ~~rng(this.value1, this.value2), 100);
+        this.player.rage = Math.min(this.player.rage + ~~rng(this.value1, this.value2), this.player.ragecap);
         this.maxdelay = rng(this.player.reactionmin, this.player.reactionmax);
         if (this.player.auras.consumedrage && oldRage < 60 && this.player.rage >= 60)
             this.player.auras.consumedrage.use();
@@ -658,8 +662,8 @@ class Slam extends Spell {
             (!this.minrage || this.player.rage >= this.minrage) &&
             (!this.maincd ||
                 (this.player.spells.bloodthirst && this.player.spells.bloodthirst.timer >= this.maincd) ||
-                (this.player.spells.mortalstrike && this.player.spells.mortalstrike.timer >= this.maincd)) && (!this.wwcd ||
-                (this.player.spells.whirlwind && this.player.spells.whirlwind.timer >= this.wwcd)) && 
+                (this.player.spells.mortalstrike && this.player.spells.mortalstrike.timer >= this.maincd)) && (!this.wwcd || !this.player.spells.whirlwind ||
+                this.player.spells.whirlwind.timer >= this.wwcd) && 
                 (!this.hasFlurry || (this.player.auras.flurry && this.player.auras.flurry.timer));
     }
 }
@@ -910,7 +914,7 @@ class GrilekFury extends Spell {
         this.maxdelay = rng(this.player.reactionmin, this.player.reactionmax);
 
         let oldRage = this.player.rage;
-        this.player.rage = Math.min(this.player.rage + this.rage, 100);
+        this.player.rage = Math.min(this.player.rage + this.rage, this.player.ragecap);
         if (this.player.auras.consumedrage && oldRage < 60 && this.player.rage >= 60)
             this.player.auras.consumedrage.use();
     }
@@ -1371,7 +1375,7 @@ class MightyRagePotion extends Aura {
     use(a, prepull = 0) {
         if (this.timer) this.uptime += (step - this.starttimer);
         let oldRage = this.player.rage;
-        this.player.rage = Math.min(this.player.rage + ~~rng(this.value1, this.value2), 100);
+        this.player.rage = Math.min(this.player.rage + ~~rng(this.value1, this.value2), this.player.ragecap);
         this.timer = step + this.duration * 1000 - prepull;
         this.starttimer = step - prepull;
         this.player.updateStrength();
@@ -1471,7 +1475,7 @@ class BloodFury extends Aura {
     constructor(player, id) {
         super(player, id, 'Blood Fury');
         this.duration = 15;
-        this.mult_stats = { ap: this.player.level * 2 };
+        this.stats = { ap: this.player.level * 2 };
         this.cooldown = 120;
     }
     use(a, prepull = 0) {
@@ -1486,7 +1490,6 @@ class BloodFury extends Aura {
         if (step >= this.timer) {
             this.uptime += (this.timer - this.starttimer);
             this.timer = 0;
-            this.firstuse = false;
             this.usestep = this.starttimer + (this.cooldown *1000);
             this.player.updateAuras();
             /* start-log */ if (this.player.logging) this.player.log(`${this.name} removed`); /* end-log */
@@ -1528,10 +1531,11 @@ class Perception extends Aura {
     constructor(player, id) {
         super(player, id);
         this.duration = 20;
+        this.cooldown = 180;
         if (this.player.mode == "turtle")
             this.stats = { crit: 2, spellcrit: 2 }
     }
-    use() {
+    use(a, prepull = 0) {
         if (this.timer) this.uptime += (step - this.starttimer);
         this.timer = step + this.duration * 1000 - prepull;
         this.starttimer = step - prepull;
@@ -1543,13 +1547,13 @@ class Perception extends Aura {
         if (step >= this.timer) {
             this.uptime += (this.timer - this.starttimer);
             this.timer = 0;
-            this.firstuse = false;
+            this.usestep = this.starttimer + (this.cooldown * 1000);
             this.player.update();
             /* start-log */ if (this.player.logging) this.player.log(`${this.name} removed`); /* end-log */
         }
     }
     canUse() {
-        return this.firstuse && !this.timer && this.player.timer && step >= this.usestep;
+        return !this.timer && step >= this.usestep;
     }
 }
 class Empyrean extends Aura {
@@ -1623,6 +1627,30 @@ class Tempest extends Aura {
             this.firstuse = false;
             this.player.updateHaste();
             //if (this.player.logging) this.player.log(`${this.name} removed`);
+        }
+    }
+}
+
+class CommandersRally extends Aura {
+    constructor(player, id) {
+        super(player, id, 'Commander\'s Rally');
+        this.duration = 15;
+        this.mult_stats = { haste: 3 };
+    }
+    use() {
+        if (this.timer) this.uptime += (step - this.starttimer);
+        this.timer = step + this.duration * 1000;
+        this.starttimer = step;
+        this.player.updateHaste();
+        /* start-log */ if (this.player.logging) this.player.log(`${this.name} applied`); /* end-log */
+    }
+    step() {
+        if (step >= this.timer) {
+            this.uptime += (this.timer - this.starttimer);
+            this.timer = 0;
+            this.firstuse = false;
+            this.player.updateHaste();
+            /* start-log */ if (this.player.logging) this.player.log(`${this.name} removed`); /* end-log */
         }
     }
 }
@@ -2135,7 +2163,7 @@ class BloodrageAura extends Aura {
     }
     step() {
         if ((step - this.starttimer) % 1000 == 0) {
-            this.player.rage = Math.min(this.player.rage + 1, 100);
+            this.player.rage = Math.min(this.player.rage + 1, this.player.ragecap);
             if (this.player.auras.consumedrage && this.player.rage >= 60 && this.player.rage < 81)
                 this.player.auras.consumedrage.use();
             /* start-log */ if (this.player.logging) this.player.log(`${this.name} tick`); /* end-log */
@@ -2704,8 +2732,7 @@ class Spicy extends Aura {
         this.firstuse = false;
         this.player.updateHaste();
         this.player.updateHasteDamage();
-        if (!this.player.attackproc1) this.player.attackproc1 = { chance: 500, magicdmg: 7, spicy: true };
-        if (!this.player.attackproc2) this.player.attackproc2 = { chance: 500, magicdmg: 7, spicy: true };
+        while (this.player.attackprocs.length < 2) this.player.attackprocs.push({ chance: 500, magicdmg: 7, spicy: true });
         /* start-log */ if (this.player.logging) this.player.log(`${this.name} applied`); /* end-log */
     }
     step() {
@@ -2714,8 +2741,7 @@ class Spicy extends Aura {
             this.timer = 0;
             this.player.updateHaste();
             this.player.updateHasteDamage();
-            if (this.player.attackproc1 && this.player.attackproc1.spicy) delete this.player.attackproc1;
-            if (this.player.attackproc2 && this.player.attackproc2.spicy) delete this.player.attackproc2;
+            this.player.attackprocs = this.player.attackprocs.filter(p => !p.spicy);
             /* start-log */ if (this.player.logging) this.player.log(`${this.name} removed`); /* end-log */
         }
     }
@@ -2724,8 +2750,7 @@ class Spicy extends Aura {
         this.timer = 0;
         this.stacks = 0;
         this.player.updateHasteDamage();
-        if (this.player.attackproc1 && this.player.attackproc1.spicy) delete this.player.attackproc1;
-        if (this.player.attackproc2 && this.player.attackproc2.spicy) delete this.player.attackproc2;
+        this.player.attackprocs = this.player.attackprocs.filter(p => !p.spicy);
     }
 }
 
@@ -2993,7 +3018,7 @@ class WarriorsResolve extends Aura {
     }
     use() {
         let oldRage = this.player.rage;
-        this.player.rage = Math.min(this.player.rage + 10, 100);
+        this.player.rage = Math.min(this.player.rage + 10, this.player.ragecap);
         if (this.player.auras.consumedrage && oldRage < 60 && this.player.rage >= 60)
             this.player.auras.consumedrage.use();
         /* start-log */ if (this.player.logging) this.player.log(`${this.name} proc`); /* end-log */

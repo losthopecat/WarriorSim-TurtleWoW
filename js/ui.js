@@ -1,4 +1,4 @@
-const MAX_WORKERS = ~~Math.min(8, (navigator.hardwareConcurrency || 8) / 2);
+const MAX_WORKERS = Math.max(1, ~~Math.min(8, (navigator.hardwareConcurrency || 8) / 2));
 const WEB_DB_URL = "https://octowow.st/db/?";
 
 var SIM = SIM || {}
@@ -360,6 +360,11 @@ SIM.UI = {
             if (type == "finger" || type == "trinket" || type == "custom")
                 params.player = [null, type, undefined, Player.getConfig()];
         }
+        if (isNaN(params.player[3].target.basearmor)) {
+            view.addAlert('Enter a custom target armor value');
+            view.endLoading();
+            return;
+        }
         player = new Player(...params.player);
         if (!player.mh) {
             view.addAlert('No weapon selected');
@@ -399,6 +404,9 @@ SIM.UI = {
             (error) => {
                 dps.text('ERROR');
                 console.error(error);
+                btn.css('background', '');
+                if (rows) rows.removeClass('waiting');
+                view.endLoading();
             },
         );
         sim.start(params);
@@ -407,7 +415,7 @@ SIM.UI = {
     simulateWeights: function(player, mean, varmean) {
         const view = this;
         const btn = view.sidebar.find('.js-weights');
-        const totalTasks = (player.auras.bloodfury ? 4 : 3);
+        const totalTasks = 9; // stats simulated in simulateAll()
         view.sidebar.find('#weights-div').css('display', 'block');
         view.sidebar.find('#weights-div > div').addClass('loading').append('<span class="spinner"><span class="bounce1"></span><span class="bounce2"></span><span class="bounce3"></span></span>');
         let tasksDone = 0;
@@ -446,6 +454,7 @@ SIM.UI = {
                 btn.css('background', '');
                 view.sidebar.find('.dps').text('ERROR');
                 view.sidebar.find('#dpserr').text('');
+                view.sidebar.find('#weights-div > div').removeClass('loading').find('.spinner').remove();
                 view.endLoading();
                 console.error(error);
             },
@@ -581,6 +590,8 @@ SIM.UI = {
             (error) => {
                 dps.text('ERROR');
                 console.error(error);
+                tr.removeClass('waiting');
+                updateFn(100); // carry on with the remaining rows
             },
         );
         sim.start(params);

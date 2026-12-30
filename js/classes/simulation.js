@@ -98,11 +98,11 @@ class SimulationWorkerParallel {
                 result.totaldmg += data.totaldmg;
                 result.totalduration += data.totalduration;
                 result.mindps = Math.min(result.mindps, data.mindps);
-                result.maxdps = Math.min(result.maxdps, data.maxdps);
+                result.maxdps = Math.max(result.maxdps, data.maxdps);
                 result.sumdps += data.sumdps;
                 result.sumdps2 += data.sumdps2;
                 result.starttime = Math.min(result.starttime, data.starttime);
-                result.endtime = Math.min(result.endtime, data.endtime);
+                result.endtime = Math.max(result.endtime, data.endtime);
                 if (result.spread && data.spread) {
                     for (let i in data.spread) {
                         result.spread[i] = (result.spread[i] || 0) + data.spread[i];
@@ -198,6 +198,10 @@ class Simulation {
         this.executeperc = config.executeperc;
         this.startrage = config.startrage;
         this.iterations = config.iterations;
+        // Raid log comparison only. Seconds from the start: [[start, end]] away from the target, [[time, armor]] armor changes, [[time, damage]] damage taken
+        this.pauses = (config.pauses || []).map(p => p.map(t => Math.round(t * 1000)));
+        this.armorchanges = (config.armorchanges || []).map(([t, armor]) => [Math.round(t * 1000), armor]);
+        this.damagetaken = (config.damagetaken || []).map(([t, dmg]) => [Math.round(t * 1000), dmg]);
         batching = config.batching;
         this.idmg = 0;
         this.totaldmg = 0;
@@ -256,6 +260,7 @@ class Simulation {
         let next = 0;
         let slamstep = 0;
         let stopstep = 0;
+        let pause = 0, armorchange = 0, taken = 0;
 
         // determine when to use on use items
         let itemdelay = 0;
@@ -286,15 +291,36 @@ class Simulation {
 
         while (step < this.maxsteps) {
 
+            // Boss armor changes
+            while (armorchange < this.armorchanges.length && step >= this.armorchanges[armorchange][0]) {
+                player.target.basearmorbuffed = this.armorchanges[armorchange++][1];
+                player.updateArmorReduction();
+            }
+
+            // Damage taken gives rage
+            while (taken < this.damagetaken.length && step >= this.damagetaken[taken][0]) {
+                player.rage = Math.min(player.rage + this.damagetaken[taken++][1] / player.rageconversion * 2.5, player.ragecap);
+                if (!player.spelldelay) spellcheck = true;
+            }
+
+            // Away from the target: no attacks or spells, but cooldowns and buffs keep running
+            while (pause < this.pauses.length && step >= this.pauses[pause][1]) {
+                pause++;
+                player.spelldelay = 0;
+                player.heroicdelay = 0;
+                spellcheck = true;
+            }
+            const away = pause < this.pauses.length && step >= this.pauses[pause][0];
+
             // Passive ticks
             if (next != 0 && step % 3000 == 0 && player.talents.angermanagement) {
-                player.rage = player.rage >= 99 ? 100 : player.rage + 1;
+                player.rage = Math.min(player.rage + 1, player.ragecap);
                 spellcheck = true;
                 if (player.auras.consumedrage && player.rage >= 60 && player.rage < 81)
                     player.auras.consumedrage.use();
             }
             if (player.vaelbuff && next != 0 && step % 1000 == 0) {
-                player.rage = player.rage >= 60 ? 100 : player.rage + 20;
+                player.rage = Math.min(player.rage + 20, player.ragecap);
                 spellcheck = true;
                 if (player.auras.consumedrage && player.rage >= 60)
                     player.auras.consumedrage.use();
@@ -307,7 +333,7 @@ class Simulation {
                 let oldRage = player.rage;
                 let dmg = rng(player.target.mindmg, player.target.maxdmg);
                 let gained = dmg / player.rageconversion * 2.5;
-                player.rage = Math.min(player.rage + gained, 100);
+                player.rage = Math.min(player.rage + gained, player.ragecap);
                 spellcheck = true;
                 if (player.auras.consumedrage && player.rage >= 60 && oldRage < 60)
                     player.auras.consumedrage.use();
@@ -322,7 +348,7 @@ class Simulation {
             }
 
              // Don't do anything while casting slam
-            if (!slamstep) {
+            if (!slamstep && !away) {
 
                 // Attacks
                 if (player.mh.timer <= 0) {
@@ -394,6 +420,7 @@ class Simulation {
                     else if (player.auras.recklessness && player.auras.recklessness.canUse()) { player.spelldelay = 1; delayedspell = player.auras.recklessness; }
                     else if (player.auras.deathwish && player.auras.deathwish.canUse()) { player.spelldelay = 1; delayedspell = player.auras.deathwish; }
                     else if (player.auras.bloodfury && player.auras.bloodfury.canUse()) { player.spelldelay = 1; delayedspell = player.auras.bloodfury; }
+                    else if (player.auras.perception && player.auras.perception.canUse()) { player.spelldelay = 1; delayedspell = player.auras.perception; }
                     else if (player.auras.berserking && player.auras.berserking.canUse()) { player.spelldelay = 1; delayedspell = player.auras.berserking; }
                     else if (player.spells.berserkerrage && player.spells.berserkerrage.canUse()) { player.spelldelay = 1; delayedspell = player.spells.berserkerrage; }
                     else if (player.auras.battleshout && player.auras.battleshout.canUse()) { player.spelldelay = 1; delayedspell = player.auras.battleshout; }
@@ -451,7 +478,7 @@ class Simulation {
                     if (delayedspell.canUse()) {
                         // Start casting slam
                         if (delayedspell instanceof Slam) {
-                            player.spells.slam.casttime = (2500 - (player.talents.impslam * 100)) / player.stats.castspeed;
+                            player.spells.slam.casttime = Math.round((2500 - (player.talents.impslam * 100)) / player.stats.castspeed); // steps must stay whole ms, periodic ticks can loop forever otherwise
                             slamstep = step + delayedspell.casttime;
                             if (player.freeslam) slamstep = step;
                             player.timer = (1500-(player.talents.impslam * 100));
@@ -542,7 +569,10 @@ class Simulation {
             }
 
             // Determine when next step should happen
-            if (!slamstep) {
+            if (away && !slamstep) {
+                next = this.pauses[pause][1] - step;
+            }
+            else if (!slamstep) {
                 if (!player.mh.timer || (!player.spelldelay && spellcheck) || (!player.heroicdelay && spellcheck)) { next = 0; continue; }
                 next = Math.min(player.mh.timer, player.oh ? player.oh.timer : 9999);
                 if (player.spelldelay && (delayedspell.maxdelay - player.spelldelay) < next) next = delayedspell.maxdelay - player.spelldelay + 1;
@@ -552,6 +582,9 @@ class Simulation {
                 next = slamstep - step;
             }
 
+            if (!away && pause < this.pauses.length && this.pauses[pause][0] - step < next) next = this.pauses[pause][0] - step;
+            if (armorchange < this.armorchanges.length && this.armorchanges[armorchange][0] - step < next) next = this.armorchanges[armorchange][0] - step;
+            if (taken < this.damagetaken.length && this.damagetaken[taken][0] - step < next) next = this.damagetaken[taken][0] - step;
             if (player.timer && player.timer < next) next = player.timer;
             if (player.itemtimer && player.itemtimer < next) next = player.itemtimer;
             if (player.stancetimer && player.stancetimer < next) next = player.stancetimer;

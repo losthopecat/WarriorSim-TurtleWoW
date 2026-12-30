@@ -828,15 +828,6 @@ var buffs = [
       minlevel: 60,
       other: true,
    },
-   {
-      id: 27666,
-      spellid: true,
-      name: "Darnassus Gift of Friendship",
-      iconname: "inv_misc_gift_02",
-      minlevel: 1,
-      other: true,
-      agi: 30,
-   },
    // {
    //    id: 29232,
    //    spellid: true,

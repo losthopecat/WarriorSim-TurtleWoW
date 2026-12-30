@@ -279,13 +279,6 @@ var enchant = {
           "r": 5,
           "temp": true
        },
-      {
-         "id": 23122,
-         "name": "Consecrated Sharpening Stone",
-         "ap": 108,
-         "r": 50,
-         "temp": true
-      },
        {
           "id": 27837,
           "spellid": true,
@@ -1052,7 +1045,7 @@ var sets = [
    {
       id: 1161000001,
       name: 'Hateforge Armor',
-      items: [60573, 60574, 60575, 60576, 60577, 60578, 605771],
+      items: [60573, 60574, 60575, 60576, 60577, 60578],
       bonus: [
          { count: 2, stats: { ap: 20 } },
          { count: 4, stats: { arp: 100 } },
@@ -1184,6 +1177,14 @@ var sets = [
       id: 487,
       name: 'The Defiler\'s Resolution',
       items: [20204, 20208, 20212],
+      bonus: [
+         { count: 3, stats: { crit: 1 } }
+      ]
+   },
+   {
+      id: 468,
+      name: 'The Highlander\'s Resolution',
+      items: [20041, 20048, 20057],
       bonus: [
          { count: 3, stats: { crit: 1 } }
       ]
