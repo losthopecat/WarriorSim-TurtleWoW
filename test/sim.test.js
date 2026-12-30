@@ -198,6 +198,17 @@ for (const root of ['js', 'dist/js']) {
         }
     });
 
+    test(`${root}: Sunder Armor rolls procs once, with Devastate twice`, () => {
+        const ctx = setup({ root, edit: o => o.rotation = o.rotation.filter(r => r.id != 11597).concat({ id: 11597, priority: 10, expriority: 0 }) });
+        ctx.run('player.reset(0); step = 1000; player.rollmeleespell = () => RESULT.HIT; globalThis.rolls = 0; player.procattack = () => { rolls++; return 0; };');
+        const { player } = ctx, sunder = player.spells.sunderarmor;
+        player.cast(sunder);
+        assert.equal(ctx.rolls, 1);
+        sunder.devastate = true;
+        player.cast(sunder);
+        assert.equal(ctx.rolls, 3);
+    });
+
     test(`${root}: merging threads keeps the true min and max`, () => {
         const ctx = setup({ root });
         ctx.states = [1200, 1900, 1500].map(x => ({ status: 1, data: { iterations: 1, totaldmg: x, totalduration: 1, mindps: x, maxdps: x, sumdps: x, sumdps2: x * x, starttime: x, endtime: x } }));

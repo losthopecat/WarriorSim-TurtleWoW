@@ -1653,7 +1653,7 @@ class Player {
             result = RESULT.HIT;
 
         let procdmg = this.procattack(spell, this.mh, result, adjacent, damageSoFar);
-        if (spell instanceof SunderArmor) {
+        if (spell instanceof SunderArmor && spell.devastate) { // Devastate procs separately from the Sunder
             procdmg += this.procattack(spell, this.mh, result, adjacent, damageSoFar);
         }
 
