@@ -42,3 +42,5 @@ Models for 20 bosses in Molten Core and Blackwing Lair, made from about 1,900 to
 ## Self-hosting and Contributing
 
 [See here.](CONTRIBUTING.md)
+
+AI assistance was used to create/update this.
